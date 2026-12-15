@@ -1,7 +1,7 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Coffee
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): COFFEE
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
