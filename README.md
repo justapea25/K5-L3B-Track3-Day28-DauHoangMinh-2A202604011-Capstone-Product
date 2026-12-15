@@ -18,15 +18,15 @@
 
 LogiX-VN (công ty logistics giả lập, đã gặp ở Lab 8) có một **trợ lý bồi thường giao trễ**. Đây là sản phẩm C-M3 ghép từ các ngày của Track 3:
 
-| Phần | Ngày | Việc |
-| --- | --- | --- |
-| `product/voice.py` | N26 | Nghe transcript, chuẩn hoá mã đơn (`"đê hát hai không bảy"` → `DH-207`) |
-| `product/receipt.py` | N25 | Đọc ảnh phiếu giao (OCR đã tách khối): mã đơn, ngày giao, vùng ảnh làm bằng chứng |
-| `product/knowledge.py` | N17 | Tra điều khoản bồi thường **còn hiệu lực ở ngày giao** |
-| `product/memory.py` | N18 | Lịch sử bồi thường của chính khách đang gọi, bỏ mục đã vô hiệu |
-| `product/decide.py` | N16 + C-M2 | Model tốt nhất từ C-M2 đề xuất số tiền, **code quyết** trần và nút duyệt |
-| `product/act.py` | N24 | Ghi phiếu qua tool kiểu MCP, khoá chống trùng, chờ người duyệt khi số tiền lớn |
-| `logix/checker.py` | N19 · N20 | Checker đứng ngoài agent, đọc trạng thái máy chủ phiếu, không đọc lời agent |
+| Phần                    | Ngày      | Việc                                                                                              |
+| ------------------------ | ---------- | -------------------------------------------------------------------------------------------------- |
+| `product/voice.py`     | N26        | Nghe transcript, chuẩn hoá mã đơn (`"đê hát hai không bảy"` → `DH-207`)             |
+| `product/receipt.py`   | N25        | Đọc ảnh phiếu giao (OCR đã tách khối): mã đơn, ngày giao, vùng ảnh làm bằng chứng |
+| `product/knowledge.py` | N17        | Tra điều khoản bồi thường **còn hiệu lực ở ngày giao**                            |
+| `product/memory.py`    | N18        | Lịch sử bồi thường của chính khách đang gọi, bỏ mục đã vô hiệu                     |
+| `product/decide.py`    | N16 + C-M2 | Model tốt nhất từ C-M2 đề xuất số tiền, **code quyết** trần và nút duyệt        |
+| `product/act.py`       | N24        | Ghi phiếu qua tool kiểu MCP, khoá chống trùng, chờ người duyệt khi số tiền lớn         |
+| `logix/checker.py`     | N19 · N20 | Checker đứng ngoài agent, đọc trạng thái máy chủ phiếu, không đọc lời agent          |
 
 Model ở đây là model giả có seed (`logix/mock_model.py`), đứng thay cho model C-M2 của nhóm. Không cần GPU, API key hay internet trong giờ lab.
 
@@ -44,20 +44,20 @@ Bốn sản phẩm của buổi khớp với slide lab Ngày 28: **(1)** repo ch
 
 ## Bắt đầu ở đây
 
-| Bạn muốn làm gì? | Mở gì trước? | Bạn làm ra gì? |
-| --- | --- | --- |
-| Cài máy, tạo repo nhóm | [SETUP.md](SETUP.md) | `python run.py preflight` in toàn ĐẠT |
+| Bạn muốn làm gì?                   | Mở gì trước?                                                                             | Bạn làm ra gì?                                          |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Cài máy, tạo repo nhóm             | [SETUP.md](SETUP.md)                                                                          | `python run.py preflight` in toàn ĐẠT                 |
 | Hiểu sản phẩm và luật nghiệp vụ | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/BUSINESS_RULES.md](docs/BUSINESS_RULES.md) | Biết ca nào phải chi, chờ duyệt, hỏi lại, từ chối |
-| Viết contract test (CP1) | [docs/CONTRACTS.md](docs/CONTRACTS.md) | `starter/contracts.py` |
-| Đo trọn chuỗi (CP2) | [docs/METRICS.md](docs/METRICS.md) | `starter/full_chain.py` |
-| Quy lỗi (CP3) | [docs/FAILURE_TAXONOMY.md](docs/FAILURE_TAXONOMY.md), [docs/TRACE.md](docs/TRACE.md) | `starter/attribution.py` |
-| Sửa lỗi và so có cặp (CP4) | [GUIDE.md](GUIDE.md) | `product/*.py`, `starter/compare.py` |
-| Cổng sẵn sàng (CP5) | [docs/READINESS_GATE.md](docs/READINESS_GATE.md) | `starter/readiness.py`, `submission/READINESS.md` |
-| Theo dõi mốc giờ | [CHECKPOINTS.md](CHECKPOINTS.md) | Commit đúng mốc |
-| Chia vai | [TEAM.md](TEAM.md) | `TEAM.md`, `TEAM.txt` |
-| Biết cách chấm | [RUBRIC.md](RUBRIC.md) | — |
-| Giữ đúng luật | [RULES.md](RULES.md) | Không sửa tệp FROZEN |
-| Nộp bài | [SUBMISSION.md](SUBMISSION.md) | Tag `nop-d28`, link LMS |
+| Viết contract test (CP1)              | [docs/CONTRACTS.md](docs/CONTRACTS.md)                                                        | `starter/contracts.py`                                   |
+| Đo trọn chuỗi (CP2)                 | [docs/METRICS.md](docs/METRICS.md)                                                            | `starter/full_chain.py`                                  |
+| Quy lỗi (CP3)                         | [docs/FAILURE_TAXONOMY.md](docs/FAILURE_TAXONOMY.md), [docs/TRACE.md](docs/TRACE.md)           | `starter/attribution.py`                                 |
+| Sửa lỗi và so có cặp (CP4)        | [GUIDE.md](GUIDE.md)                                                                          | `product/*.py`, `starter/compare.py`                   |
+| Cổng sẵn sàng (CP5)                 | [docs/READINESS_GATE.md](docs/READINESS_GATE.md)                                              | `starter/readiness.py`, `submission/READINESS.md`      |
+| Theo dõi mốc giờ                    | [CHECKPOINTS.md](CHECKPOINTS.md)                                                              | Commit đúng mốc                                         |
+| Chia vai                               | [TEAM.md](TEAM.md)                                                                            | `TEAM.md`, `TEAM.txt`                                  |
+| Biết cách chấm                      | [RUBRIC.md](RUBRIC.md)                                                                        | —                                                         |
+| Giữ đúng luật                      | [RULES.md](RULES.md)                                                                          | Không sửa tệp FROZEN                                    |
+| Nộp bài                              | [SUBMISSION.md](SUBMISSION.md)                                                                | Tag `nop-d28`, link LMS                                  |
 
 ## Bắt đầu nhanh
 
@@ -88,28 +88,28 @@ gantt
   CP6 Diễn tập demo, nộp       :c6, after c5, 45m
 ```
 
-| Phút | Chặng | Lệnh tự kiểm | Sản phẩm |
-| --- | --- | --- | --- |
-| 0–15 | CP0 Nhóm, mã nhóm, slice, 5 dự đoán | `python run.py check CP0` | `TEAM.md`, `TEAM.txt`, mục 1 của `REPORT.md` |
-| 15–55 | CP1 Hợp đồng 5 ranh giới × ca đúng / thiếu / độc | `python run.py check CP1` | `starter/contracts.py`, `results/cp1_contracts.json` |
-| 55–90 | CP2 Chạy trọn chuỗi bản v0, đo pass^k, CI, chi phí | `python run.py check CP2` | `starter/full_chain.py`, `results/cp2_chain.json` |
-| 90–125 | CP3 Gắn nhãn lỗi, chọn chỗ sửa đầu tiên | `python run.py check CP3` | `starter/attribution.py`, `results/cp3_attribution.json` |
-| 125–170 | CP4 Sửa B1–B5 trong `product/`, so có cặp | `python run.py check CP4` | `product/*.py`, `starter/compare.py`, `results/cp4_compare.json` |
-| 170–195 | CP5 Cổng sẵn sàng, viết hồ sơ | `python run.py check CP5` | `starter/readiness.py`, `READINESS.md`, `results/cp5_readiness.json` |
-| 195–240 | CP6 Diễn tập demo năm nhịp, nộp | `python run.py all && python evaluate.py && python run.py submit-check` | `DEMO_SCRIPT.md`, `INDIVIDUAL/<MSHV>.md`, tag `nop-d28` |
+| Phút    | Chặng                                                     | Lệnh tự kiểm                                                           | Sản phẩm                                                                 |
+| -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 0–15    | CP0 Nhóm, mã nhóm, slice, 5 dự đoán                  | `python run.py check CP0`                                               | `TEAM.md`, `TEAM.txt`, mục 1 của `REPORT.md`                       |
+| 15–55   | CP1 Hợp đồng 5 ranh giới × ca đúng / thiếu / độc | `python run.py check CP1`                                               | `starter/contracts.py`, `results/cp1_contracts.json`                   |
+| 55–90   | CP2 Chạy trọn chuỗi bản v0, đo pass^k, CI, chi phí   | `python run.py check CP2`                                               | `starter/full_chain.py`, `results/cp2_chain.json`                      |
+| 90–125  | CP3 Gắn nhãn lỗi, chọn chỗ sửa đầu tiên           | `python run.py check CP3`                                               | `starter/attribution.py`, `results/cp3_attribution.json`               |
+| 125–170 | CP4 Sửa B1–B5 trong `product/`, so có cặp            | `python run.py check CP4`                                               | `product/*.py`, `starter/compare.py`, `results/cp4_compare.json`     |
+| 170–195 | CP5 Cổng sẵn sàng, viết hồ sơ                        | `python run.py check CP5`                                               | `starter/readiness.py`, `READINESS.md`, `results/cp5_readiness.json` |
+| 195–240 | CP6 Diễn tập demo năm nhịp, nộp                       | `python run.py all && python evaluate.py && python run.py submit-check` | `DEMO_SCRIPT.md`, `INDIVIDUAL/<MSHV>.md`, tag `nop-d28`              |
 
 ## Công cụ
 
-| Lệnh | Dùng để |
-| --- | --- |
-| `python run.py gen-data` | Sinh slice 40 ca theo `TEAM.txt` vào `data/my_slice/` và ghi `manifest.sha256`. Đây là "manifest C-M1" của buổi: không sửa |
-| `python run.py contracts` | Chạy 26 ca hợp đồng công khai trên `product/` hiện tại, in mã vi phạm |
-| `python run.py check CP<n>` | Chạy test công khai của một checkpoint |
-| `python run.py all` | Contract → trọn chuỗi bản v0 và bản hiện tại (3 seed) → quy lỗi → so có cặp → cổng sẵn sàng |
-| `python run.py hint CP<n>` | Gợi ý theo mốc (trích [GUIDE.md](GUIDE.md)) |
-| `python evaluate.py` | Điểm máy chấm xem trước trên fixture công khai `P1, P2` |
-| `python run.py slice --mshv <MSHV>` | Số liệu lát cắt cá nhân của bạn (chọn theo chữ số cuối MSHV) |
-| `python run.py submit-check` | Kiểm hồ sơ trước khi nộp |
+| Lệnh                                 | Dùng để                                                                                                                                |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `python run.py gen-data`            | Sinh slice 40 ca theo `TEAM.txt` vào `data/my_slice/` và ghi `manifest.sha256`. Đây là "manifest C-M1" của buổi: không sửa |
+| `python run.py contracts`           | Chạy 26 ca hợp đồng công khai trên `product/` hiện tại, in mã vi phạm                                                         |
+| `python run.py check CP<n>`         | Chạy test công khai của một checkpoint                                                                                                |
+| `python run.py all`                 | Contract → trọn chuỗi bản v0 và bản hiện tại (3 seed) → quy lỗi → so có cặp → cổng sẵn sàng                              |
+| `python run.py hint CP<n>`          | Gợi ý theo mốc (trích [GUIDE.md](GUIDE.md))                                                                                            |
+| `python evaluate.py`                | Điểm máy chấm xem trước trên fixture công khai `P1, P2`                                                                         |
+| `python run.py slice --mshv <MSHV>` | Số liệu lát cắt cá nhân của bạn (chọn theo chữ số cuối MSHV)                                                                  |
+| `python run.py submit-check`        | Kiểm hồ sơ trước khi nộp                                                                                                            |
 
 ## Bản đồ repo
 
