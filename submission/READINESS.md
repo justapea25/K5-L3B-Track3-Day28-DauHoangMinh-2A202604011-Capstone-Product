@@ -36,7 +36,7 @@
 Mốc quay về là `48ce80c` (trước ST2: pass^3 = 0,925 [0,8014–0,9742], 0 phiếu trùng, 0 phiếu vượt duyệt). Không quay về v0 vì v0 ghi trùng và bỏ qua nút duyệt.
 
 1. Điều kiện bấm: cổng ra `ROLLBACK` (G0), hoặc có bất kỳ phiếu trùng hay phiếu trên 300.000đ chưa duyệt.
-2. Người bấm: P5 (trưởng hồ sơ), P4 xác nhận diff.
+2. Người bấm: Đậu Hoàng Minh (làm cá nhân, nên chưa có người thứ hai xác nhận diff).
 3. Tạm dừng nhận ca mới, rồi chạy `git checkout 48ce80c -- product`.
 4. Kiểm lại bằng `python run.py contracts` và `python run.py all`, sau đó commit và mở lại.
 5. Rà các phiếu tạo từ lúc phát hành bản lỗi. Rollback code không tự huỷ phiếu đã ghi.

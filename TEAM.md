@@ -5,7 +5,7 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Đậu Hoàng Minh | 2202604011 | P1–P5 | Toàn bộ các chặng (làm cá nhân, coach đồng ý) |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
