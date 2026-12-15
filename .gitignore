@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 results/score_public.json
 .DS_Store
+playground/
