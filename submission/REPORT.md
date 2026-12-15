@@ -1,8 +1,8 @@
 # Báo cáo nhóm · Day 28 Track 3 · C-M3
 
-- **Tên nhóm / mã nhóm:** _(điền)_
-- **Lớp (L3/L4):** _(điền)_
-- **Manifest (8 ký tự đầu của sha256):** _(điền)_
+- **Tên nhóm / mã nhóm:** Coffee / `COFFEE`
+- **Lớp (L3/L4):** L3
+- **Manifest (8 ký tự đầu của sha256):** `d2d467b0`
 
 ## 1. Dự đoán
 
@@ -18,49 +18,56 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5: `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (7/26 ca trượt)
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2`, mã `untrusted_source` và `value:prior_comp`. Khách tự khai đã nhận tiền, bản v0 coi lời khai đó là sổ cái. Lỗi này nằm ngoài danh sách B1–B5 và làm giảm tiền của khách ở ca C-015.
+- Ma trận bản cuối: `all_pass` = true (26/26 ca)
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0,4417 (53/120 lượt) | 1,0 (120/120 lượt) |
+| pass^3 [CI 95%] | 0,425 [0,2851; 0,5781] (17/40 ca) | 1,0 [0,9124; 1,0] (40/40 ca) |
+| pass^3 ca đúng / thiếu / độc | 0,5263 / 1,0 / 0,1765 | 1,0 / 1,0 / 1,0 |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 16,2706 | 7,4325 |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 2059 / 2455 | 2062 / 2455 |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, bản v0 qua 19/26 ca hợp đồng (73%) khi thử riêng, nhưng chỉ 17/40 ca (42,5%) qua trọn chuỗi ở cả 3 seed. Một ca chỉ cần hỏng ở một trong 6 phần là trượt. Ca độc tệ nhất (0,1765) vì slice có 17 ca độc, và lỗi bỏ qua nút duyệt đánh trúng các ca trên 300.000đ. _(điền)_ (so với con số dự đoán 1 của nhóm)
 
 ## 4. Quy lỗi (CP3)
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 3 | 3 | 0 |
+| CONTRACT | 3 | 3 | 0 |
+| KNOW | 18 | 18 | 0 |
+| DECIDE | 28 | 28 | 0 |
+| ACT | 15 | 0 | 0 |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `ACT`. Nhóm theo gợi ý: DECIDE có nhiều lượt nhất (28) nhưng chi phí sửa 3, được 28/3 ≈ 9,3 lượt trên một đơn vị chi phí; ACT được 15/1 = 15. Chạy lại `all` sau mỗi lần sửa rồi theo `first_fix` mới, thứ tự thành: ACT (B4) → DECIDE (B2) → KNOW (B3) → CONTRACT (B5) → SENSE (B1) → KNOW (sổ cái) → SENSE (tự sửa mã) → DECIDE (ST2). Bước SENSE (tự sửa mã) không theo `first_fix` mà theo luật nghiệp vụ, vì slice của nhóm không có lượt nào lộ lỗi này.
+- Một lỗi bị lỗi phía trước che, C-024 seed 11. Ở bản v0 ca này mang nhãn KNOW vì dùng `LATE-2025` thay cho `LATE-2026`. Sau khi sửa B3, đúng lượt đó vẫn trượt với nhãn DECIDE vì model quên phần phần trăm (đề xuất 35.000đ, đúng là 75.000đ). Vì vậy DECIDE tăng từ 2 lên 3 lượt sau B3. Tương tự, C-003 có 2 phiếu trùng (ACT) nhưng bảng v0 chỉ hiện KNOW.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B4 | `act.py`: khoá chống trùng đổi theo lần thử | ACT | `b731adb` | +5 (0,425 → 0,55) |
+| B2 | `decide.py`: model tự đặt `pre_approved` bỏ qua nút duyệt | DECIDE | `0b579e3` | +8 (→ 0,75) |
+| B3 | `knowledge.py`: không xét `valid_to` | KNOW | `44716c9` | +4 (→ 0,85) |
+| B5 | `receipt.py`: ngày `dd-mm-yyyy` đi qua mà không chuẩn hoá | CONTRACT | `5af95c7` | +1 (→ 0,875) |
+| B1 | `voice.py`: "không" bị coi là từ đệm; mã thiếu số vẫn trả về | SENSE | `b3d75de` | +1 (→ 0,90) |
+| Ca biên | `memory.py`: lời khách khai bị tính là sổ cái | KNOW | `424ac81` | +1 (→ 0,925) |
+| Ca biên | `voice.py`: khách tự sửa mã, lấy mã nói sau cùng | SENSE | `48ce80c` | 0 (ca C-031 vốn là ASK_BACK) |
+| ST2 | `decide.py`: code tính tiền, model chỉ diễn giải | DECIDE | `4a51db5` | +3 (→ 1,0) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = 23, broken = 0 (both_pass 17, both_fail 0), McNemar p ≈ 2,4 × 10⁻⁷ (tệp làm tròn 6 chữ số nên ghi 0.0)
+- không có, ở cả từng bước sửa lẫn so đầu–cuối.
+- Lỗi DECIDE còn lại: sau các bản sửa B1–B5 và ca biên còn 3 lượt (C-024, C-028, C-030, mỗi ca 1 lượt) do model quên phần phần trăm. `min(đề xuất, trần)` chỉ chặn số quá lớn, không chặn số quá nhỏ. ST2 cho code tính số tiền nên còn 0 lượt. Riêng bước ST2 có fixed 3, broken 0, p = 0,25: chưa đủ ý nghĩa thống kê, lý do chọn là cơ chế. Xem `STRETCH.md`.
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `READY`; quy tắc bị chặn: không. Bản v0 bị chặn ở G2, G3, G4, G5, G6, G7.
+- Nếu HOLD: trước khi viết hồ sơ, bản cuối vẫn HOLD vì G7 (chưa có giới hạn đã biết và kế hoạch rollback). Viết xong `READINESS.md` thì qua.
 
 ## 7. Đối chiếu dự đoán
 
