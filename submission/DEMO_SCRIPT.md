@@ -51,4 +51,4 @@ Lời nhịp 5: "100% ở đây là trên 40 ca giả lập, nên chúng tôi ch
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://drive.google.com/file/d/1NnQzAtrwAgVaL0TRf6CsjPxrab4tuVKJ/view?usp=sharing
